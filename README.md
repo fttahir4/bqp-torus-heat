@@ -60,8 +60,6 @@ All 36 tests passed with the supplied package. Without it, the two reference tes
 ## Report and AI-use log
 
 - [Report (PDF)](docs/report.pdf)
-- [Report (LaTeX)](docs/report.tex)
-- [Report (Markdown)](docs/report.md)
 - [AI-use log](AI_USE_LOG.md)
 
 To compile the report locally, run `cd docs` and `pdflatex report.tex` twice. The figures are in the sibling `figures/` directory.
