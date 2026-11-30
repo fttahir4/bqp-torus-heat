@@ -49,7 +49,7 @@ python src/make_all.py --plots   # only redraw figures and tables from results/
 
 ## Report and AI-use log
 
-- [Report (PDF)](docs/report.pdf)
+- [Report (PDF)](report.pdf)
 - [AI-use log](AI_USE_LOG.md)
 
 To compile the report locally, run `cd docs` and `pdflatex report.tex` twice. The figures are in the sibling `figures/` directory.
