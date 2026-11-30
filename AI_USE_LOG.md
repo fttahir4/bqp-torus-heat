@@ -5,6 +5,8 @@
 - **Gemini:** Provided an initial VarQITE code example that I disagreed with.
 - **Claude:** Helped me review the example, understand the math, debug the code, and check the results. I also used it for assistance with the tests and documentation.
 
+- **ChatGPT:** Helped revise the report, organize the project files, and add and run the supplied-reference tests.
+
 ## Annotated prompting excerpt
 
 I used the RACE prompting method (Role, Action, Context, and Expectation) to guide Claude in reviewing my implementation without automatically rewriting my code:
@@ -36,6 +38,10 @@ I used the RACE prompting method (Role, Action, Context, and Expectation) to gui
 - I used the classical solution as a reference to check the VarQITE results.
 - I included heat conservation checks to see if the results made sense physically.
 - All 34 tests passed when the project was tested again before packaging (the full set of experiments was not rerun during packaging).
+
+## Additional reference check
+
+I initially overlooked the supplied reference package and implemented the mesh and operator from the brief. The implementation was later checked against the supplied package. Two additional tests compare the mesh, operators, initial state and all eight classical reference cases. All 36 tests passed with the package available. The full VarQITE sweep was not rerun.
 
 ## Disagreements
 

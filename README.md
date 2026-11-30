@@ -13,7 +13,7 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
-pytest -v                        # 34 tests, a few seconds
+pytest -v                        # 34 tests + 2 reference tests if configured
 python src/make_all.py --quick   # small settings, about a minute, to check everything runs
 python src/make_all.py           # full run: every table and figure in the report (about 30 min)
 python src/make_all.py --plots   # only redraw figures and tables from results/
@@ -34,7 +34,7 @@ python src/make_all.py --plots   # only redraw figures and tables from results/
 | `src/experiments.py` | Runs the classical baseline, the VarQITE sweep and the cost table |
 | `src/figures.py` | Draws the 5 figures and writes `results/tables.md` |
 | `src/make_all.py` | Runs everything |
-| `tests/` | Six test files covering the core numerical components |
+| `tests/` | Seven test files, including supplied-reference validation |
 
 ## Choices made where the brief leaves room
 
@@ -45,11 +45,23 @@ python src/make_all.py --plots   # only redraw figures and tables from results/
 - **Ansatz**: one RY layer, then L × (CNOT ladder, RY layer). Only real amplitudes, which suits the real ψ. Angles: p = q(L + 1).
 - **Given method**: Euler steps of Δs = 0.01. **Alternative**: RK4 with Δs = 0.002.
 - **Accurate** means both quantities within 0.01 of the reference at both s = 0.1 and s = 1.
-- No reference mesh or operator generator was supplied, so the mesh and operator are built here and checked against known answers (see tests).
+- The mesh and operator were implemented from the brief and later checked against the supplied reference package. All eight classical cases agree within numerical precision.
+
+## Supplied reference validation
+
+Extract the original BQP package locally and set the path to its `candidate` folder:
+
+```bash
+BQP_REFERENCE_DIR=/path/to/candidate pytest -q
+```
+
+All 36 tests passed with the supplied package. Without it, the two reference tests are skipped. The original package is not redistributed here.
 
 ## Report and AI-use log
 
-- [Report (PDF)](report_fanizza_tahir.pdf)
+- [Report (PDF)](docs/report.pdf)
+- [Report (LaTeX)](docs/report.tex)
+- [Report (Markdown)](docs/report.md)
 - [AI-use log](AI_USE_LOG.md)
 
 To compile the report locally, run `cd docs` and `pdflatex report.tex` twice. The figures are in the sibling `figures/` directory.
